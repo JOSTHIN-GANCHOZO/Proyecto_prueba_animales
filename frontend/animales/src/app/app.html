@@ -1,0 +1,209 @@
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">CRUD de Animales</h3>
+        </div>
+
+        <div class="card-body">
+
+            <form [formGroup]="formulario" (ngSubmit)="guardar()">
+
+                <div class="row">
+
+                    <!-- Nombre -->
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Nombre
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            formControlName="nombre"
+                            [class.is-invalid]="formulario.get('nombre')?.invalid && formulario.get('nombre')?.touched">
+
+                        @if(formulario.get('nombre')?.touched){
+
+                            @if(formulario.get('nombre')?.hasError('required')){
+
+                                <div class="invalid-feedback d-block">
+                                    El nombre es obligatorio.
+                                </div>
+
+                            }
+
+                            @if(formulario.get('nombre')?.hasError('minlength')){
+
+                                <div class="invalid-feedback d-block">
+                                    Debe tener al menos 3 caracteres.
+                                </div>
+
+                            }
+
+                            @if(formulario.get('nombre')?.hasError('maxlength')){
+
+                                <div class="invalid-feedback d-block">
+                                    Máximo 50 caracteres.
+                                </div>
+
+                            }
+
+                        }
+
+                    </div>
+
+                    <!-- Peso -->
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Peso
+                        </label>
+
+                        <input
+                            type="number"
+                            class="form-control"
+                            formControlName="peso"
+                            [class.is-invalid]="formulario.get('peso')?.invalid && formulario.get('peso')?.touched">
+
+                        @if(formulario.get('peso')?.touched){
+
+                            @if(formulario.get('peso')?.hasError('required')){
+
+                                <div class="invalid-feedback d-block">
+                                    El peso es obligatorio.
+                                </div>
+
+                            }
+
+                            @if(formulario.get('peso')?.hasError('min')){
+
+                                <div class="invalid-feedback d-block">
+                                    El peso debe ser mayor que 0.
+                                </div>
+
+                            }
+
+                        }
+
+                    </div>
+
+                </div>
+
+                <button
+                    class="btn btn-success me-2"
+                    type="submit">
+
+                    {{ editar ? 'Actualizar' : 'Guardar' }}
+
+                </button>
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    (click)="cancelar()">
+
+                    Cancelar
+
+                </button>
+
+            </form>
+
+            <hr>
+
+            <table class="table table-bordered table-hover text-center align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Peso</th>
+                        <th>Fecha Registro</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @for (animal of animales(); track animal.id) {
+
+                        <tr>
+
+                            <td>{{ animal.id }}</td>
+                            <td>{{ animal.nombre }}</td>
+                            <td>{{ animal.peso }}</td>
+
+                            <td>
+                                {{ animal.fecha_registro | date:'dd/MM/yyyy' }}
+                            </td>
+
+                            <td>
+
+                                @if(animal.estado){
+
+                                    <span class="badge bg-success">
+                                        Activo
+                                    </span>
+
+                                } @else {
+
+                                    <span class="badge bg-danger">
+                                        Inactivo
+                                    </span>
+
+                                }
+
+                            </td>
+
+                            <td>
+
+                                <button
+                                    type="button"
+                                    class="btn btn-warning btn-sm me-2"
+                                    (click)="editarAnimal(animal)">
+
+                                    Editar
+
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="btn btn-danger btn-sm"
+                                    (click)="eliminarAnimal(animal.id)">
+
+                                    Eliminar
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                    } @empty {
+
+                        <tr>
+
+                            <td colspan="6">
+                                No existen registros.
+                            </td>
+
+                        </tr>
+
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
